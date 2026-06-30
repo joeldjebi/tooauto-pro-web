@@ -1,0 +1,13 @@
+{
+    "name": "tooauto/pro",
+    "description": "TOOAUTO PRO - Gestion automobile intelligente",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
+    "require": {
+        "php": ">=7.4"
+    }
+}
