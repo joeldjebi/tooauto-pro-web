@@ -1,681 +1,249 @@
 @extends('layouts.app')
 
-@section('title', 'TOOAUTO PRO - Gestion automobile intelligente')
+@section('title', 'TOOAUTO PRO - Gestion automobile pour flottes, garages et partenaires')
 
 @section('content')
+    <section id="accueil" class="hero-section">
+        <div class="hero-media" aria-hidden="true">
+            <img src="{{ asset('images/cover_pro.png') }}" alt="">
+        </div>
+        <div class="hero-overlay"></div>
 
-    <!-- Section Fonctionnalités -->
-    <section id="fonctionnalites" class="py-20 bg-gradient-to-br from-gray-50 to-blue-50 relative z-10 section-after-header">
-        <!-- Séparateur visuel -->
-        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-6 relative">
-                    <span class="font-handwriting">Fonctionnalités</span>
-                    <span class="block font-handwriting text-gradient">innovantes</span>
-                    <!-- Ligne décorative principale -->
-                    <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-full h-1 bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 rounded-full"></div>
-                    <!-- Ligne décorative sous "innovantes" -->
-                    <div class="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-3/4 h-1.5 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full"></div>
-                </h2>
-                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-                    Découvrez comment TOOAUTO PRO révolutionne la gestion automobile avec des outils intelligents et une interface intuitive
-                </p>
+        <div class="hero-content">
+            <div class="hero-copy">
+                <span class="eyebrow">TOOAUTO PRO</span>
+                <h1>Centralisez véhicules, entretiens et partenaires.</h1>
+                <p>Une plateforme de pilotage automobile pour les flottes, garages et réseaux qui veulent garder leurs opérations sous contrôle.</p>
+                <div class="hero-actions">
+                    <a href="#contact" class="btn btn-primary"><i class="fas fa-calendar-check"></i> Demander une démo</a>
+                    <a href="#produit" class="btn btn-secondary">Voir le produit</a>
+                </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Gestion centralisée -->
-                <div class="bg-gradient-to-br from-blue-50 to-indigo-100 p-8 rounded-2xl card-hover">
-                    <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mb-6">
-                        <i class="fas fa-database text-2xl text-white"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-4">Gestion centralisée</h3>
-                    <p class="text-gray-600">Rassemblez toutes les informations essentielles de vos véhicules sur une seule plateforme mobile.</p>
-                </div>
-
-                <!-- Suivi entretien -->
-                <div class="bg-gradient-to-br from-green-50 to-emerald-100 p-8 rounded-2xl card-hover">
-                    <div class="w-16 h-16 bg-green-600 rounded-2xl flex items-center justify-center mb-6">
-                        <i class="fas fa-tools text-2xl text-white"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-4">Suivi entretien</h3>
-                    <p class="text-gray-600">Suivez l'historique d'entretien, planifiez les interventions et gérez vos contrats.</p>
-                </div>
-
-                <!-- Connexion professionnels -->
-                <div class="bg-gradient-to-br from-purple-50 to-violet-100 p-8 rounded-2xl card-hover">
-                    <div class="w-16 h-16 bg-purple-600 rounded-2xl flex items-center justify-center mb-6">
-                        <i class="fas fa-handshake text-2xl text-white"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-4">Connexion professionnels</h3>
-                    <p class="text-gray-600">Connectez-vous avec des garages, ateliers et prestataires certifiés du secteur.</p>
-                </div>
-
-                <!-- Interface intuitive -->
-                <div class="bg-gradient-to-br from-orange-50 to-amber-100 p-8 rounded-2xl card-hover">
-                    <div class="w-16 h-16 bg-orange-600 rounded-2xl flex items-center justify-center mb-6">
-                        <i class="fas fa-mobile-alt text-2xl text-white"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-4">Interface intuitive</h3>
-                    <p class="text-gray-600">Une interface moderne et personnalisée accessible depuis n'importe quel smartphone.</p>
-                </div>
-
-                <!-- Offres exclusives -->
-                <div class="bg-gradient-to-br from-red-50 to-pink-100 p-8 rounded-2xl card-hover">
-                    <div class="w-16 h-16 bg-red-600 rounded-2xl flex items-center justify-center mb-6">
-                        <i class="fas fa-star text-2xl text-white"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-4">Offres exclusives</h3>
-                    <p class="text-gray-600">Accédez à des offres spécifiques et exclusives de nos partenaires certifiés.</p>
-                </div>
-
-                <!-- Sécurité garantie -->
-                <div class="bg-gradient-to-br from-gray-50 to-slate-100 p-8 rounded-2xl card-hover">
-                    <div class="w-16 h-16 bg-gray-600 rounded-2xl flex items-center justify-center mb-6">
-                        <i class="fas fa-shield-alt text-2xl text-white"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-4">Sécurité garantie</h3>
-                    <p class="text-gray-600">Hébergement sécurisé dans un Datacenter hautement disponible avec sauvegarde automatique.</p>
-                </div>
+            <div class="image-frame hero-image-frame">
+                <img src="{{ asset('images/product-dashboard-premium.jpg') }}" alt="Aperçu d'un tableau de bord de gestion de flotte automobile TOOAUTO PRO">
             </div>
         </div>
     </section>
 
-    <!-- Section Nos Offres -->
-    <section id="offres" class="py-20 bg-gray-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-6 relative">
-                    <span class="font-handwriting">Nos offres d'emploi</span>
-                    <!-- Ligne décorative -->
-                    <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-green-400 to-blue-500 rounded-full"></div>
-                </h2>
-                <p class="text-xl text-gray-600">Rejoignez l'équipe TOOAUTO PRO et participez à la révolution numérique du secteur automobile</p>
+    <section class="proof-strip">
+        <div><strong>1 espace</strong><span>pour véhicules, documents, entretiens et partenaires.</span></div>
+        <div><strong>24/7</strong><span>accès web et mobile pour vos équipes terrain.</span></div>
+        <div><strong>Rôles</strong><span>accès contrôlés selon utilisateur, équipe ou partenaire.</span></div>
+        <div><strong>Alertes</strong><span>échéances critiques visibles avant qu’elles ne coûtent cher.</span></div>
+    </section>
+
+    <section class="section problem-section">
+        <div class="section-heading">
+            <span class="eyebrow">Problèmes résolus</span>
+            <h2>Moins de fichiers dispersés. Moins d’oublis. Plus de maîtrise.</h2>
+        </div>
+        <div class="problem-grid">
+            <article><i class="fas fa-folder-open"></i><h3>Documents éparpillés</h3><p>Cartes grises, assurances, contrats et historiques sont difficiles à retrouver au bon moment.</p></article>
+            <article><i class="fas fa-clock"></i><h3>Échéances oubliées</h3><p>Visites techniques, entretiens et renouvellements créent des risques lorsqu’ils ne sont pas anticipés.</p></article>
+            <article><i class="fas fa-comments"></i><h3>Communication fragmentée</h3><p>Garages, conducteurs et gestionnaires échangent sur plusieurs canaux sans trace opérationnelle claire.</p></article>
+            <article><i class="fas fa-chart-pie"></i><h3>Coûts peu visibles</h3><p>Les dépenses d’entretien, incidents et immobilisations restent difficiles à piloter sans vue consolidée.</p></article>
+        </div>
+    </section>
+
+    <section id="produit" class="section product-section">
+        <div>
+            <span class="eyebrow">Produit</span>
+            <h2>Une interface opérationnelle, lisible dès le premier écran.</h2>
+            <p>TOOAUTO PRO donne aux équipes une vue immédiate sur les priorités: véhicules actifs, documents manquants, entretiens à venir, partenaires impliqués et coûts à surveiller.</p>
+            <div class="product-points">
+                <span><i class="fas fa-check"></i> Vue flotte consolidée</span>
+                <span><i class="fas fa-check"></i> Alertes documentaires</span>
+                <span><i class="fas fa-check"></i> Suivi partenaire</span>
             </div>
+        </div>
+        <div class="image-frame">
+            <img src="{{ asset('images/product-dashboard-premium.jpg') }}" alt="Interface claire de suivi de véhicules, alertes et documents">
+        </div>
+    </section>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Département Technique -->
-                <div class="bg-white rounded-2xl shadow-lg p-8 hover:shadow-xl transition-all duration-300 border-l-4 border-blue-500">
-                    <div class="w-16 h-16 bg-blue-600 rounded-xl flex items-center justify-center mb-6">
-                        <i class="fas fa-code text-white text-2xl"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Département Technique</h3>
-                    <p class="text-gray-600 mb-6">Développement, infrastructure et innovation technologique</p>
-                    <div class="space-y-3 mb-6">
-                        <div class="flex items-center text-sm text-gray-600">
-                            <i class="fas fa-circle text-blue-500 mr-3 text-xs"></i>
-                            <span>5 postes ouverts</span>
-                        </div>
-                        <div class="flex items-center text-sm text-gray-600">
-                            <i class="fas fa-circle text-blue-500 mr-3 text-xs"></i>
-                            <span>Développeurs Full-Stack</span>
-                        </div>
-                        <div class="flex items-center text-sm text-gray-600">
-                            <i class="fas fa-circle text-blue-500 mr-3 text-xs"></i>
-                            <span>DevOps Engineers</span>
-                        </div>
-                    </div>
-                    <a href="{{ route('offres') }}#offres-tech" class="inline-flex items-center text-blue-600 font-semibold hover:text-blue-700 transition-colors">
-                        Voir les offres
-                        <i class="fas fa-arrow-right ml-2"></i>
-                    </a>
-                </div>
+    <section class="section audience-section">
+        <div class="section-heading">
+            <span class="eyebrow">Pour qui ?</span>
+            <h2>Une plateforme pour chaque acteur automobile.</h2>
+        </div>
+        <div class="audience-grid">
+            <article><i class="fas fa-truck-fast"></i><h3>Gestionnaires de flotte</h3><p>Pilotez véhicules, conducteurs, contrats, alertes et coûts dans une seule vue.</p></article>
+            <article><i class="fas fa-warehouse"></i><h3>Garages & ateliers</h3><p>Suivez les interventions, les rendez-vous, les devis et la qualité de service.</p></article>
+            <article><i class="fas fa-car"></i><h3>Concessionnaires</h3><p>Améliorez le suivi client, les services après-vente et la relation de confiance.</p></article>
+            <article><i class="fas fa-shield"></i><h3>Assureurs & services</h3><p>Coordonnez contrats, sinistres, documents et échéances avec les clients.</p></article>
+        </div>
+    </section>
 
-                <!-- Département Commercial -->
-                <div class="bg-white rounded-2xl shadow-lg p-8 hover:shadow-xl transition-all duration-300 border-l-4 border-green-500">
-                    <div class="w-16 h-16 bg-green-600 rounded-xl flex items-center justify-center mb-6">
-                        <i class="fas fa-chart-line text-white text-2xl"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Département Commercial</h3>
-                    <p class="text-gray-600 mb-6">Vente, partenariats et développement commercial</p>
-                    <div class="space-y-3 mb-6">
-                        <div class="flex items-center text-sm text-gray-600">
-                            <i class="fas fa-circle text-green-500 mr-3 text-xs"></i>
-                            <span>3 postes ouverts</span>
-                        </div>
-                        <div class="flex items-center text-sm text-gray-600">
-                            <i class="fas fa-circle text-green-500 mr-3 text-xs"></i>
-                            <span>Commercial Senior</span>
-                        </div>
-                        <div class="flex items-center text-sm text-gray-600">
-                            <i class="fas fa-circle text-green-500 mr-3 text-xs"></i>
-                            <span>Chargé de partenariats</span>
-                        </div>
-                    </div>
-                    <a href="{{ route('offres') }}#offres-commercial" class="inline-flex items-center text-green-600 font-semibold hover:text-green-700 transition-colors">
-                        Voir les offres
-                        <i class="fas fa-arrow-right ml-2"></i>
-                    </a>
-                </div>
+    <section id="fonctionnalites" class="section section-light">
+        <div class="section-heading">
+            <span class="eyebrow">Fonctionnalités</span>
+            <h2>Tout ce qu’il faut pour piloter sans complexité.</h2>
+            <p>Des modules pratiques, pensés pour les opérations quotidiennes plutôt que pour la théorie.</p>
+        </div>
 
-                <!-- Département Marketing -->
-                <div class="bg-white rounded-2xl shadow-lg p-8 hover:shadow-xl transition-all duration-300 border-l-4 border-purple-500">
-                    <div class="w-16 h-16 bg-purple-600 rounded-xl flex items-center justify-center mb-6">
-                        <i class="fas fa-bullhorn text-white text-2xl"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Département Marketing</h3>
-                    <p class="text-gray-600 mb-6">Communication, branding et stratégie marketing</p>
-                    <div class="space-y-3 mb-6">
-                        <div class="flex items-center text-sm text-gray-600">
-                            <i class="fas fa-circle text-purple-500 mr-3 text-xs"></i>
-                            <span>2 postes ouverts</span>
-                        </div>
-                        <div class="flex items-center text-sm text-gray-600">
-                            <i class="fas fa-circle text-purple-500 mr-3 text-xs"></i>
-                            <span>Marketing Digital</span>
-                        </div>
-                        <div class="flex items-center text-sm text-gray-600">
-                            <i class="fas fa-circle text-purple-500 mr-3 text-xs"></i>
-                            <span>Content Manager</span>
-                        </div>
-                    </div>
-                    <a href="{{ route('offres') }}#offres-marketing" class="inline-flex items-center text-purple-600 font-semibold hover:text-purple-700 transition-colors">
-                        Voir les offres
-                        <i class="fas fa-arrow-right ml-2"></i>
-                    </a>
-                </div>
+        <div class="feature-grid">
+            <article class="feature-card"><i class="fas fa-layer-group"></i><h3>Gestion centralisée</h3><p>Fiches véhicules, documents, conducteurs, affectations et historique réunis dans un espace unique.</p></article>
+            <article class="feature-card"><i class="fas fa-screwdriver-wrench"></i><h3>Entretien maîtrisé</h3><p>Planifiez les interventions, suivez les échéances et gardez une trace fiable de chaque opération.</p></article>
+            <article class="feature-card"><i class="fas fa-bell"></i><h3>Alertes intelligentes</h3><p>Anticipez assurances, visites techniques, contrats, maintenances et actions prioritaires.</p></article>
+            <article class="feature-card"><i class="fas fa-handshake"></i><h3>Réseau partenaire</h3><p>Connectez vos clients et vos équipes à des garages, ateliers et prestataires certifiés.</p></article>
+            <article class="feature-card"><i class="fas fa-shield-halved"></i><h3>Données sécurisées</h3><p>Accès par rôle, traçabilité et documents centralisés dans un environnement contrôlé.</p></article>
+            <article class="feature-card"><i class="fas fa-chart-line"></i><h3>Pilotage clair</h3><p>Suivez les volumes, coûts, incidents et performances pour agir plus tôt.</p></article>
+        </div>
+    </section>
+
+    <section id="a-propos" class="section split-section">
+        <div>
+            <span class="eyebrow">Comment ça marche ?</span>
+            <h2>Une mise en place structurée, sans friction inutile.</h2>
+            <p>Nous partons de votre réalité: nombre de véhicules, équipes, partenaires, documents et échéances. Puis nous configurons un espace simple à utiliser au quotidien.</p>
+            <a href="#contact" class="text-link">Parler à un conseiller <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="method-visual-stack">
+            <div class="image-frame">
+                <img src="{{ asset('images/method-consulting-premium.jpg') }}" alt="Équipe automobile configurant la gestion d'une flotte sur tablette">
             </div>
-
-            <div class="text-center mt-12">
-                <a href="{{ route('offres') }}" class="bg-custom-yellow text-white px-8 py-3 rounded-full font-semibold hover:bg-custom-yellow-dark transition-colors inline-flex items-center">
-                    <i class="fas fa-briefcase mr-2"></i>
-                    Voir toutes nos offres d'emploi
-                </a>
+            <div class="process-list">
+                <div><span>01</span><strong>Ajoutez vos véhicules</strong><p>Importez fiches, documents, conducteurs, contrats et partenaires associés.</p></div>
+                <div><span>02</span><strong>Configurez vos alertes</strong><p>Définissez les rappels importants: entretien, assurance, visite technique, documents.</p></div>
+                <div><span>03</span><strong>Pilotez vos opérations</strong><p>Suivez les priorités, les coûts, les interventions et l’état de chaque véhicule.</p></div>
             </div>
         </div>
     </section>
 
-    <!-- Section Tarifs -->
-    <section id="tarifs" class="py-0 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Titre principal -->
-            <div class="text-center mb-16">
-                <h2 class="text-5xl lg:text-6xl font-bold text-gray-900 mb-6 relative">
-                    <span class="font-handwriting">Vous ne rêvez pas!</span>
-                    <!-- Ligne décorative sous "rêvez" -->
-                    <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-red-400 to-pink-500 rounded-full"></div>
-                </h2>
-            </div>
-
-            <!-- Toggle Annuel/Mensuel -->
-            <div class="flex justify-center mb-16">
-                <div class="bg-gray-100 rounded-full p-1 flex items-center">
-                    <button id="toggle-annuel" class="px-8 py-3 rounded-full font-semibold text-white bg-custom-yellow transition-all duration-300">
-                        Annuel
-                    </button>
-                    <button id="toggle-mensuel" class="px-8 py-3 rounded-full font-semibold text-gray-700 hover:text-gray-900 transition-all duration-300">
-                        Mensuel
-                    </button>
-                </div>
-            </div>
-
-            <!-- Cartes de tarifs -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <!-- Carte 1: Une App Gratuite -->
-                <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
-                    <div class="h-2 bg-blue-500"></div>
-                    <div class="p-8">
-                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Une App Gratuite</h3>
-                        <div class="mb-6">
-                            <span class="text-4xl font-bold text-blue-600">0 FCFA</span>
-                        </div>
-                        <ul class="space-y-4 mb-8">
-                            <li class="flex items-center">
-                                <i class="fas fa-check text-green-500 mr-3"></i>
-                                <span class="text-gray-700">Une app, un nombre illimité d'utilisateurs</span>
-                            </li>
-                            <li class="flex items-center">
-                                <i class="fas fa-check text-green-500 mr-3"></i>
-                                <span class="text-gray-700">TooAuto Pro</span>
-                            </li>
-                        </ul>
-                        <button class="w-full bg-custom-yellow text-white py-3 px-6 rounded-xl font-semibold hover:bg-custom-yellow-dark transition-colors">
-                            DÉMARRER MAINTENANT
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Carte 2: Standard -->
-                <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
-                    <div class="h-2 bg-red-500"></div>
-                    <div class="p-8">
-                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Standard</h3>
-                        <div class="mb-6">
-                            <div class="flex items-baseline">
-                                <span class="text-4xl font-bold text-red-600">7,25 FCFA</span>
-                                <span class="text-gray-700 ml-2">/ mois</span>
-                            </div>
-                            <div class="mt-2">
-                                <span class="text-red-600 line-through text-lg">8,95 €*</span>
-                            </div>
-                        </div>
-                        <ul class="space-y-4 mb-8">
-                            <li class="flex items-center">
-                                <i class="fas fa-check text-green-500 mr-3"></i>
-                                <span class="text-gray-700">Toutes les apps</span>
-                            </li>
-                            <li class="flex items-center">
-                                <i class="fas fa-check text-green-500 mr-3"></i>
-                                <span class="text-gray-700">TooAuto Pro</span>
-                            </li>
-                        </ul>
-                        <div class="space-y-3">
-                            <button class="w-full bg-custom-yellow text-white py-3 px-6 rounded-xl font-semibold hover:bg-custom-yellow-dark transition-colors">
-                                ACHETER MAINTENANT
-                            </button>
-                            <button class="w-full bg-gray-200 text-gray-700 py-3 px-6 rounded-xl font-semibold hover:bg-gray-300 transition-colors">
-                                ESSAI GRATUIT
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Carte 3: Personnalisé -->
-                <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
-                    <div class="h-2 bg-green-500"></div>
-                    <div class="p-8">
-                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Personnalisé</h3>
-                        <div class="mb-6">
-                            <div class="flex items-baseline">
-                                <span class="text-4xl font-bold text-green-600">10,90 FCFA</span>
-                                <span class="text-gray-700 ml-2">/ mois</span>
-                            </div>
-                            <div class="mt-2">
-                                <span class="text-green-600 line-through text-lg">13,60 FCFA*</span>
-                            </div>
-                        </div>
-                        <ul class="space-y-4 mb-8">
-                            <li class="flex items-center">
-                                <i class="fas fa-check text-green-500 mr-3"></i>
-                                <span class="text-gray-700">Toutes les apps</span>
-                            </li>
-                            <li class="flex items-center">
-                                <i class="fas fa-check text-green-500 mr-3"></i>
-                                <span class="text-gray-700">TooAuto Pro / Odoo.sh** / On-premise</span>
-                            </li>
-                            <li class="flex items-center">
-                                <i class="fas fa-check text-green-500 mr-3"></i>
-                                <span class="text-gray-700">Odoo Studio</span>
-                            </li>
-                            <li class="flex items-center">
-                                <i class="fas fa-check text-green-500 mr-3"></i>
-                                <span class="text-gray-700">Pluri-entreprises</span>
-                            </li>
-                            <li class="flex items-center">
-                                <i class="fas fa-check text-green-500 mr-3"></i>
-                                <span class="text-gray-700">API externe(s)</span>
-                            </li>
-                        </ul>
-                        <div class="space-y-3">
-                            <button class="w-full bg-custom-yellow text-white py-3 px-6 rounded-xl font-semibold hover:bg-custom-yellow-dark transition-colors">
-                                ACHETER MAINTENANT
-                            </button>
-                            <button class="w-full bg-gray-200 text-gray-700 py-3 px-6 rounded-xl font-semibold hover:bg-gray-300 transition-colors">
-                                ESSAI GRATUIT
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <section class="section security-section">
+        <div class="section-heading">
+            <span class="eyebrow">Sécurité & données</span>
+            <h2>Les informations sensibles restent organisées et contrôlées.</h2>
+        </div>
+        <div class="security-grid">
+            <article><i class="fas fa-user-lock"></i><h3>Accès par rôle</h3><p>Attribuez les droits selon les équipes, les métiers et les partenaires.</p></article>
+            <article><i class="fas fa-clock-rotate-left"></i><h3>Traçabilité</h3><p>Gardez l’historique des actions, documents et interventions importantes.</p></article>
+            <article><i class="fas fa-database"></i><h3>Centralisation</h3><p>Réduisez les pertes d’information et les doublons entre fichiers et messages.</p></article>
         </div>
     </section>
 
-    <!-- Section Valeurs ajoutées -->
-    <section class="py-20 bg-gray-50 relative z-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-6 relative">
-                    <span class="font-handwriting">Valeurs ajoutées</span>
-                    <!-- Ligne décorative principale -->
-                    <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-full h-1 bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 rounded-full"></div>
-                    <!-- Ligne décorative secondaire -->
-                    <div class="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-1/2 h-1.5 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full"></div>
-                </h2>
-                <p class="text-xl text-gray-600">Pourquoi choisir TOOAUTO PRO ?</p>
+    <section id="partenaires" class="section section-light">
+        <div class="section-heading">
+            <span class="eyebrow">Partenaires</span>
+            <h2>Un réseau automobile mieux coordonné.</h2>
+            <p>Chaque intervenant dispose des bonnes informations, au bon moment, sans ouvrir tout votre système.</p>
+        </div>
+        <div class="partner-grid">
+            <div><i class="fas fa-car"></i><strong>Concessionnaires</strong><span>Suivi client, reprise, historique et services associés.</span></div>
+            <div><i class="fas fa-warehouse"></i><strong>Garages</strong><span>Interventions, rendez-vous, devis et maintenance.</span></div>
+            <div><i class="fas fa-gas-pump"></i><strong>Stations</strong><span>Dépenses, carburant, consommations et contrôle.</span></div>
+            <div><i class="fas fa-shield"></i><strong>Assurances</strong><span>Contrats, échéances, sinistres et documents.</span></div>
+            <div><i class="fas fa-truck-fast"></i><strong>Gestionnaires</strong><span>Flottes, conducteurs, affectations et alertes.</span></div>
+            <div><i class="fas fa-gears"></i><strong>Ateliers</strong><span>Diagnostic, pièces, suivi technique et qualité.</span></div>
+        </div>
+        <div class="partner-visual">
+            <div>
+                <span class="eyebrow">Coordination terrain</span>
+                <h3>Les échanges avec les prestataires deviennent plus simples à suivre.</h3>
+                <p>Chaque intervention peut être reliée à un véhicule, un partenaire, un document et une échéance.</p>
             </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div>
-                    <div class="space-y-6">
-                        <div class="flex items-start space-x-4">
-                            <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center flex-shrink-0">
-                                <i class="fas fa-check text-white text-lg"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-lg font-semibold text-gray-900 mb-2">Simplicité</h3>
-                                <p class="text-gray-600">Toutes les étapes de gestion d'un véhicule réunies sur une seule plateforme mobile.</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start space-x-4">
-                            <div class="w-12 h-12 bg-green-600 rounded-xl flex items-center justify-center flex-shrink-0">
-                                <i class="fas fa-shield-alt text-white text-lg"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-lg font-semibold text-gray-900 mb-2">Intégrité</h3>
-                                <p class="text-gray-600">Image unique, intègre et cohérente de tous les aspects de votre activité automobile.</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start space-x-4">
-                            <div class="w-12 h-12 bg-purple-600 rounded-xl flex items-center justify-center flex-shrink-0">
-                                <i class="fas fa-cloud text-white text-lg"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-lg font-semibold text-gray-900 mb-2">Déploiement web</h3>
-                                <p class="text-gray-600">Système 100% web accessible en ligne depuis une simple connexion Internet.</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start space-x-4">
-                            <div class="w-12 h-12 bg-orange-600 rounded-xl flex items-center justify-center flex-shrink-0">
-                                <i class="fas fa-headset text-white text-lg"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-lg font-semibold text-gray-900 mb-2">Accompagnement</h3>
-                                <p class="text-gray-600">Notre équipe vous accompagne avec des conseils, démonstrations vidéo et support.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="relative">
-                    <div class="bg-white rounded-3xl p-8 shadow-2xl">
-                        <div class="text-center">
-                            <i class="fas fa-chart-line text-6xl text-blue-600 mb-6"></i>
-                            <h3 class="text-2xl font-bold text-gray-900 mb-4">Évolutivité permanente</h3>
-                            <p class="text-gray-600 mb-6">TOOAUTO PRO évolue constamment avec de nouvelles mises à jour offertes à nos clients.</p>
-                            <div class="bg-blue-50 rounded-xl p-4">
-                                <p class="text-blue-800 font-semibold">Adaptabilité totale</p>
-                                <p class="text-blue-700 text-sm">Intégration de toutes les modifications souhaitées par le client</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="image-frame">
+                <img src="{{ asset('images/partner-garage-premium.jpg') }}" alt="Technicien garage et gestionnaire de flotte collaborant autour d'un véhicule">
             </div>
+        </div>
+        <div class="partner-cta">
+            <strong>Vous êtes un professionnel automobile ?</strong>
+            <a href="#contact">Rejoindre le réseau <i class="fas fa-arrow-right"></i></a>
         </div>
     </section>
 
-    <!-- Section Partenaires -->
-    <section id="partenaires" class="py-20 bg-white relative z-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-6 relative">
-                    <span class="font-handwriting">Nos partenaires</span>
-                    <!-- Ligne décorative principale -->
-                    <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-full h-1 bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 rounded-full"></div>
-                    <!-- Ligne décorative secondaire -->
-                    <div class="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-3/5 h-1.5 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full"></div>
-                </h2>
-                <p class="text-xl text-gray-600">Des professionnels certifiés pour vous accompagner</p>
-            </div>
+    <section id="tarifs" class="section section-dark">
+        <div class="section-heading">
+            <span class="eyebrow">Tarifs</span>
+            <h2>Des offres lisibles selon votre niveau d’usage.</h2>
+            <p>Les prix sont présentés par espace de gestion. Le tarif final dépend du volume de véhicules, des intégrations et du niveau d’accompagnement.</p>
+        </div>
 
-            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8">
-                <!-- Logos des partenaires -->
-                <div class="bg-gray-100 rounded-xl p-6 flex items-center justify-center hover:bg-gray-200 transition-colors border border-gray-200">
-                    <i class="fas fa-car text-3xl text-gray-600"></i>
-                </div>
-                <div class="bg-gray-100 rounded-xl p-6 flex items-center justify-center hover:bg-gray-200 transition-colors border border-gray-200">
-                    <i class="fas fa-tools text-3xl text-gray-600"></i>
-                </div>
-                <div class="bg-gray-100 rounded-xl p-6 flex items-center justify-center hover:bg-gray-200 transition-colors border border-gray-200">
-                    <i class="fas fa-shield-alt text-3xl text-gray-600"></i>
-                </div>
-                <div class="bg-gray-100 rounded-xl p-6 flex items-center justify-center hover:bg-gray-200 transition-colors border border-gray-200">
-                    <i class="fas fa-gas-pump text-3xl text-gray-600"></i>
-                </div>
-                <div class="bg-gray-100 rounded-xl p-6 flex items-center justify-center hover:bg-gray-200 transition-colors border border-gray-200">
-                    <i class="fas fa-warehouse text-3xl text-gray-600"></i>
-                </div>
-                <div class="bg-gray-100 rounded-xl p-6 flex items-center justify-center hover:bg-gray-200 transition-colors border border-gray-200">
-                    <i class="fas fa-cog text-3xl text-gray-600"></i>
-                </div>
-            </div>
-
-            <div class="text-center mt-12">
-                <h3 class="text-2xl font-bold text-gray-900 mb-4">Devenez partenaire</h3>
-                <p class="text-gray-600 mb-6">Rejoignez notre réseau de professionnels certifiés et bénéficiez d'une visibilité accrue.</p>
-                <a href="#contact" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-semibold transition-colors">
-                    Nous contacter
-                </a>
-            </div>
+        <div class="pricing-grid">
+            <article class="price-card">
+                <h3>Découverte</h3>
+                <div class="price">0 FCFA</div>
+                <p>Pour tester la logique TOOAUTO PRO avec une petite équipe.</p>
+                <ul>
+                    <li><i class="fas fa-check"></i> Fiches véhicules essentielles</li>
+                    <li><i class="fas fa-check"></i> Documents de base</li>
+                    <li><i class="fas fa-check"></i> Accès web et mobile</li>
+                </ul>
+                <a href="#contact" class="btn btn-secondary">Démarrer</a>
+            </article>
+            <article class="price-card featured">
+                <span class="badge">Recommandé</span>
+                <h3>Standard</h3>
+                <div class="price">7,25 FCFA <small>/ mois</small></div>
+                <p>Pour suivre une flotte active avec alertes et historique.</p>
+                <ul>
+                    <li><i class="fas fa-check"></i> Alertes et échéances</li>
+                    <li><i class="fas fa-check"></i> Historique d’entretien</li>
+                    <li><i class="fas fa-check"></i> Support prioritaire</li>
+                </ul>
+                <a href="#contact" class="btn btn-primary">Demander une démo</a>
+            </article>
+            <article class="price-card">
+                <h3>Sur mesure</h3>
+                <div class="price">Devis</div>
+                <p>Pour les réseaux, flottes importantes et intégrations spécifiques.</p>
+                <ul>
+                    <li><i class="fas fa-check"></i> Multi-entreprises</li>
+                    <li><i class="fas fa-check"></i> API et intégrations</li>
+                    <li><i class="fas fa-check"></i> Accompagnement dédié</li>
+                </ul>
+                <a href="#contact" class="btn btn-secondary">Nous contacter</a>
+            </article>
         </div>
     </section>
 
-    <!-- Section Témoignages -->
-    <section id="temoignages" class="py-20 bg-gray-50 relative z-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-6 relative">
-                    <span class="font-handwriting">Ils nous font</span>
-                    <span class="block font-handwriting text-gradient">confiance</span>
-                    <!-- Ligne décorative principale -->
-                    <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-full h-1 bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 rounded-full"></div>
-                    <!-- Ligne décorative sous "confiance" -->
-                    <div class="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-2/3 h-1.5 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full"></div>
-                </h2>
-                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-                    Découvrez ce que nos utilisateurs disent de TOOAUTO PRO
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
-                    <div class="flex items-center mb-4">
-                        <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-lg mr-4">
-                            M
-                        </div>
-                        <div>
-                            <h4 class="font-semibold text-gray-900">Marc Dubois</h4>
-                            <p class="text-gray-600 text-sm">Propriétaire de 3 véhicules</p>
-                        </div>
-                    </div>
-                    <div class="flex text-yellow-400 mb-4">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <p class="text-gray-600">"TOOAUTO PRO a révolutionné ma gestion automobile. Tout est centralisé et je peux suivre l'entretien de mes véhicules facilement."</p>
-                </div>
-
-                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
-                    <div class="flex items-center mb-4">
-                        <div class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center text-white font-bold text-lg mr-4">
-                            S
-                        </div>
-                        <div>
-                            <h4 class="font-semibold text-gray-900">Sophie Martin</h4>
-                            <p class="text-gray-600 text-sm">Conductrice quotidienne</p>
-                        </div>
-                    </div>
-                    <div class="flex text-yellow-400 mb-4">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <p class="text-gray-600">"L'interface est intuitive et les fonctionnalités sont parfaites. Je recommande vivement pour tous les automobilistes."</p>
-                </div>
-
-                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
-                    <div class="flex items-center mb-4">
-                        <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold text-lg mr-4">
-                            P
-                        </div>
-                        <div>
-                            <h4 class="font-semibold text-gray-900">Pierre Leroy</h4>
-                            <p class="text-gray-600 text-sm">Gérant de garage</p>
-                        </div>
-                    </div>
-                    <div class="flex text-yellow-400 mb-4">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <p class="text-gray-600">"En tant que partenaire, TOOAUTO PRO nous permet de mieux servir nos clients et d'optimiser notre planning."</p>
-                </div>
-            </div>
+    <section class="section testimonial-section">
+        <div class="section-heading">
+            <span class="eyebrow">Crédibilité</span>
+            <h2>Une expérience pensée pour les équipes qui travaillent vite.</h2>
+        </div>
+        <div class="testimonial-grid">
+            <article><p>“La priorité n’est plus de chercher l’information, mais d’agir au bon moment.”</p><strong>Responsable flotte</strong><span>Entreprise de services</span></article>
+            <article><p>“Le suivi des interventions devient plus clair entre nos équipes et les garages.”</p><strong>Coordinateur opérations</strong><span>Réseau automobile</span></article>
+            <article><p>“Les documents sensibles et les échéances sont enfin visibles dans un même espace.”</p><strong>Direction administrative</strong><span>PME multi-sites</span></article>
         </div>
     </section>
 
-    <!-- Section FAQ -->
-    <section class="py-20 bg-white relative z-10">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-6 relative">
-                    <span class="font-handwriting">Questions fréquentes</span>
-                    <!-- Ligne décorative principale -->
-                    <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-full h-1 bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 rounded-full"></div>
-                    <!-- Ligne décorative secondaire -->
-                    <div class="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-2/3 h-1.5 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full"></div>
-                </h2>
-                <p class="text-xl text-gray-600">Trouvez rapidement les réponses à vos questions</p>
-            </div>
-
-            <div class="space-y-6">
-                <div class="bg-white rounded-xl p-6 shadow-lg">
-                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Comment fonctionne TOOAUTO PRO ?</h3>
-                    <p class="text-gray-600">TOOAUTO PRO est une application mobile qui centralise la gestion de vos véhicules. Vous pouvez y stocker toutes les informations importantes, suivre l'entretien et vous connecter avec des professionnels du secteur.</p>
-                </div>
-
-                <div class="bg-white rounded-xl p-6 shadow-lg">
-                    <h3 class="text-lg font-semibold text-gray-900 mb-3">L'application est-elle gratuite ?</h3>
-                    <p class="text-gray-600">Nous proposons une version gratuite avec des fonctionnalités de base et une version premium avec des fonctionnalités avancées et un support prioritaire.</p>
-                </div>
-
-                <div class="bg-white rounded-xl p-6 shadow-lg">
-                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Mes données sont-elles sécurisées ?</h3>
-                    <p class="text-gray-600">Absolument. TOOAUTO PRO est hébergé dans un serveur sécurisé dans un Datacenter hautement disponible avec sauvegarde automatique des données.</p>
-                </div>
-
-                <div class="bg-white rounded-xl p-6 shadow-lg">
-                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Comment devenir partenaire ?</h3>
-                    <p class="text-gray-600">Pour devenir partenaire, contactez-nous via notre formulaire de contact. Nous étudierons votre demande et vous accompagnerons dans l'intégration.</p>
-                </div>
-
-                <div class="bg-white rounded-xl p-6 shadow-lg">
-                    <h3 class="text-lg font-semibold text-gray-900 mb-3">L'application fonctionne-t-elle hors ligne ?</h3>
-                    <p class="text-gray-600">TOOAUTO PRO nécessite une connexion Internet pour synchroniser vos données et accéder aux fonctionnalités de mise en relation avec les professionnels.</p>
-                </div>
-            </div>
+    <section id="faq" class="section faq-section">
+        <div class="section-heading">
+            <span class="eyebrow">FAQ</span>
+            <h2>Les questions fréquentes.</h2>
+        </div>
+        <div class="faq-list">
+            <details open><summary>TOOAUTO PRO est-il adapté aux flottes professionnelles ?</summary><p>Oui. La plateforme suit plusieurs véhicules, utilisateurs, documents et échéances répétées.</p></details>
+            <details><summary>Quelles informations peut-on suivre pour chaque véhicule ?</summary><p>Documents administratifs, entretien, contrats, alertes, affectations, coûts et historique des actions.</p></details>
+            <details><summary>Comment fonctionne la mise en place ?</summary><p>Nous cadrons votre organisation, centralisons vos données puis configurons les alertes et accès adaptés.</p></details>
+            <details><summary>Peut-on connecter des partenaires externes ?</summary><p>Oui. Garages, ateliers, assureurs et autres prestataires peuvent intervenir selon les droits attribués.</p></details>
+            <details><summary>Les partenaires ont-ils accès à toutes les données ?</summary><p>Non. Les accès sont limités selon les rôles, les responsabilités et les informations nécessaires.</p></details>
+            <details><summary>Les tarifs sont-ils par véhicule ou par utilisateur ?</summary><p>La tarification peut dépendre du volume de véhicules, du nombre d’utilisateurs et des modules activés.</p></details>
         </div>
     </section>
 
-    <!-- Section Contact -->
-    <section id="contact" class="py-0 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-6 relative">
-                <span class="font-handwriting">Contactez-nous</span>
-                <!-- Ligne décorative principale -->
-                <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-full h-1 bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 rounded-full"></div>
-                <!-- Ligne décorative secondaire -->
-                <div class="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-3/4 h-1.5 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full"></div>
-            </h2>
-            <p class="text-xl text-gray-600 mb-12">
-                Une question ? Un projet ? N'hésitez pas à nous contacter
-            </p>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-                <div>
-                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Informations de contact</h3>
-
-                    <div class="space-y-6">
-                        <div class="flex items-center space-x-4">
-                            <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center">
-                                <i class="fas fa-envelope text-white"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-semibold text-gray-900">Email</h4>
-                                <p class="text-gray-600">contact@tooauto-pro.com</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center space-x-4">
-                            <div class="w-12 h-12 bg-green-600 rounded-xl flex items-center justify-center">
-                                <i class="fas fa-phone text-white"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-semibold text-gray-900">Téléphone</h4>
-                                <p class="text-gray-600">+33 1 23 45 67 89</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center space-x-4">
-                            <div class="w-12 h-12 bg-purple-600 rounded-xl flex items-center justify-center">
-                                <i class="fas fa-map-marker-alt text-white"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-semibold text-gray-900">Adresse</h4>
-                                <p class="text-gray-600">123 Rue de l'Innovation<br>75001 Paris, France</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="mt-8">
-                        <h4 class="text-lg font-semibold text-gray-900 mb-4">Suivez-nous</h4>
-                        <div class="flex space-x-4">
-                            <a href="#" class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center text-white hover:bg-blue-700 transition-colors">
-                                <i class="fab fa-facebook-f"></i>
-                            </a>
-                            <a href="#" class="w-12 h-12 bg-blue-400 rounded-xl flex items-center justify-center text-white hover:bg-blue-500 transition-colors">
-                                <i class="fab fa-twitter"></i>
-                            </a>
-                            <a href="#" class="w-12 h-12 bg-blue-800 rounded-xl flex items-center justify-center text-white hover:bg-blue-900 transition-colors">
-                                <i class="fab fa-linkedin-in"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-gray-50 p-8 rounded-2xl shadow-lg">
-                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Envoyez-nous un message</h3>
-
-                    <form class="space-y-6">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-2">Prénom</label>
-                                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
-                            </div>
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-2">Nom</label>
-                                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
-                            </div>
-                        </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
-                                <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
-                            </div>
-
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-2">Sujet</label>
-                                <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
-                                    <option>Demande d'information</option>
-                                    <option>Devenir partenaire</option>
-                                    <option>Support technique</option>
-                                    <option>Autre</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-2">Message</label>
-                            <textarea rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Votre message..."></textarea>
-                        </div>
-
-                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 px-6 rounded-lg font-semibold transition-colors">
-                            Envoyer le message
-                        </button>
-                    </form>
-                </div>
+    <section id="contact" class="contact-section">
+        <div>
+            <span class="eyebrow">Contact</span>
+            <h2>Voyons comment TOOAUTO PRO peut s’adapter à votre organisation.</h2>
+            <p>Partagez votre contexte: nombre de véhicules, équipes, partenaires et priorités. Nous vous proposerons une configuration claire.</p>
+            <div class="contact-items">
+                <a href="mailto:contact@tooauto-pro.com"><i class="fas fa-envelope"></i> contact@tooauto-pro.com</a>
+                <a href="tel:+33123456789"><i class="fas fa-phone"></i> +33 1 23 45 67 89</a>
             </div>
         </div>
+        <form class="contact-form">
+            <div class="form-row">
+                <label>Prénom<input type="text" name="prenom" required></label>
+                <label>Nom<input type="text" name="nom" required></label>
+            </div>
+            <label>Email<input type="email" name="email" required></label>
+            <label>Sujet<select name="sujet"><option>Demande de démo</option><option>Devenir partenaire</option><option>Tarifs</option><option>Support</option></select></label>
+            <label>Message<textarea name="message" rows="4" placeholder="Votre besoin, votre flotte, votre organisation..."></textarea></label>
+            <button type="submit" class="btn btn-primary">Envoyer la demande</button>
+        </form>
     </section>
 @endsection
-
-

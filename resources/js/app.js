@@ -1,303 +1,191 @@
-// TOOAUTO PRO - Main JavaScript file
-
-// Wait for DOM to be ready
-document.addEventListener('DOMContentLoaded', function() {
-
-    // Initialize all components
+document.addEventListener('DOMContentLoaded', () => {
     initNavigation();
-    initAnimations();
-    initFormHandling();
-    initScrollEffects();
     initMobileMenu();
-
-    console.log('TOOAUTO PRO - Application loaded successfully!');
+    initContactForm();
+    initRevealAnimations();
+    initHeroMotion();
 });
 
-// Navigation functionality
 function initNavigation() {
-    const nav = document.querySelector('nav');
-    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+    const nav = document.querySelector('#mainNav');
+    const links = document.querySelectorAll('a[href*="#"]');
 
-    // Smooth scrolling for navigation links
-    navLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            const targetId = this.getAttribute('href');
-            const targetSection = document.querySelector(targetId);
+    if (!nav) {
+        return;
+    }
 
-            if (targetSection) {
-                const offsetTop = targetSection.offsetTop - 80; // Account for fixed navbar
-                window.scrollTo({
-                    top: offsetTop,
-                    behavior: 'smooth'
-                });
-            }
-        });
-    });
-
-    // Navbar background change on scroll
-    window.addEventListener('scroll', function() {
-        if (window.scrollY > 50) {
-            nav.classList.add('bg-white/95', 'shadow-lg');
-        } else {
-            nav.classList.remove('bg-white/95', 'shadow-lg');
-        }
-    });
-}
-
-// Animation system
-function initAnimations() {
-    // Intersection Observer for scroll animations
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
+    const updateNav = () => {
+        nav.classList.toggle('is-scrolled', window.scrollY > 32);
     };
 
-    const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('animate-fade-in');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, observerOptions);
+    updateNav();
+    window.addEventListener('scroll', updateNav, { passive: true });
 
-    // Observe elements for animation
-    const animatedElements = document.querySelectorAll('.card-hover, .bg-gradient-to-br');
-    animatedElements.forEach(el => {
-        observer.observe(el);
+    links.forEach((link) => {
+        link.addEventListener('click', (event) => {
+            const url = new URL(link.href);
+
+            if (url.pathname !== window.location.pathname || !url.hash) {
+                return;
+            }
+
+            const target = document.querySelector(url.hash);
+
+            if (!target) {
+                return;
+            }
+
+            event.preventDefault();
+            window.scrollTo({
+                top: target.getBoundingClientRect().top + window.scrollY - 88,
+                behavior: 'smooth',
+            });
+        });
+    });
+}
+
+function initMobileMenu() {
+    const button = document.querySelector('.mobile-menu-button');
+    const menu = document.querySelector('.mobile-menu');
+
+    if (!button || !menu) {
+        return;
+    }
+
+    const icon = button.querySelector('i');
+
+    button.addEventListener('click', () => {
+        const isOpen = menu.classList.toggle('hidden') === false;
+
+        button.setAttribute('aria-expanded', String(isOpen));
+
+        if (icon) {
+            icon.className = isOpen ? 'fas fa-times' : 'fas fa-bars';
+        }
     });
 
-    // Hero section animations
-    const heroTitle = document.querySelector('#accueil h1');
-    const heroText = document.querySelector('#accueil p');
-    const heroButtons = document.querySelector('#accueil .flex');
+    menu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+            menu.classList.add('hidden');
+            button.setAttribute('aria-expanded', 'false');
 
-    if (heroTitle) {
-        setTimeout(() => heroTitle.classList.add('animate-slide-in-up'), 300);
-    }
-    if (heroText) {
-        setTimeout(() => heroText.classList.add('animate-fade-in'), 600);
-    }
-    if (heroButtons) {
-        setTimeout(() => heroButtons.classList.add('animate-fade-in'), 900);
-    }
-}
-
-// Form handling
-function initFormHandling() {
-    const contactForm = document.querySelector('#contact form');
-
-    if (contactForm) {
-        contactForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-
-            // Get form data
-            const formData = new FormData(this);
-            const submitButton = this.querySelector('button[type="submit"]');
-
-            // Show loading state
-            submitButton.classList.add('loading');
-            submitButton.textContent = 'Envoi en cours...';
-
-            // Simulate form submission (replace with actual API call)
-            setTimeout(() => {
-                // Show success message
-                showNotification('Message envoyé avec succès !', 'success');
-
-                // Reset form
-                this.reset();
-
-                // Reset button
-                submitButton.classList.remove('loading');
-                submitButton.textContent = 'Envoyer le message';
-            }, 2000);
-        });
-    }
-}
-
-// Scroll effects
-function initScrollEffects() {
-    // Parallax effect for hero section
-    const heroSection = document.querySelector('#accueil');
-
-    if (heroSection) {
-        window.addEventListener('scroll', function() {
-            const scrolled = window.pageYOffset;
-            const rate = scrolled * -0.5;
-
-            // Apply parallax effect to background elements
-            const backgroundElements = heroSection.querySelectorAll('.absolute');
-            backgroundElements.forEach((el, index) => {
-                const speed = (index + 1) * 0.1;
-                el.style.transform = `translateY(${rate * speed}px)`;
-            });
-        });
-    }
-
-    // Progress bar for page scroll
-    createScrollProgressBar();
-}
-
-// Mobile menu functionality
-function initMobileMenu() {
-    const mobileMenuButton = document.querySelector('.mobile-menu-button');
-    const mobileMenu = document.querySelector('.mobile-menu');
-
-    if (mobileMenuButton && mobileMenu) {
-        mobileMenuButton.addEventListener('click', function() {
-            mobileMenu.classList.toggle('hidden');
-
-            // Animate icon
-            const icon = this.querySelector('i');
-            if (mobileMenu.classList.contains('hidden')) {
+            if (icon) {
                 icon.className = 'fas fa-bars';
-            } else {
-                icon.className = 'fas fa-times';
             }
         });
-
-        // Close mobile menu when clicking on a link
-        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
-        mobileMenuLinks.forEach(link => {
-            link.addEventListener('click', function() {
-                mobileMenu.classList.add('hidden');
-                const icon = mobileMenuButton.querySelector('i');
-                icon.className = 'fas fa-bars';
-            });
-        });
-    }
+    });
 }
 
-// Utility functions
-function showNotification(message, type = 'info') {
-    // Create notification element
-    const notification = document.createElement('div');
-    notification.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg z-50 transition-all duration-300 transform translate-x-full`;
+function initContactForm() {
+    const form = document.querySelector('.contact-form');
 
-    // Set content and styling based on type
-    switch(type) {
-        case 'success':
-            notification.className += ' bg-green-500 text-white';
-            break;
-        case 'error':
-            notification.className += ' bg-red-500 text-white';
-            break;
-        case 'warning':
-            notification.className += ' bg-yellow-500 text-white';
-            break;
-        default:
-            notification.className += ' bg-blue-500 text-white';
+    if (!form) {
+        return;
     }
 
-    notification.textContent = message;
+    form.addEventListener('submit', (event) => {
+        event.preventDefault();
 
-    // Add to DOM
+        const button = form.querySelector('button[type="submit"]');
+        const initialText = button ? button.textContent : '';
+
+        if (button) {
+            button.classList.add('loading');
+            button.textContent = 'Envoi en cours...';
+        }
+
+        setTimeout(() => {
+            form.reset();
+
+            if (button) {
+                button.classList.remove('loading');
+                button.textContent = initialText;
+            }
+
+            showNotification('Votre demande a bien été préparée. Merci !');
+        }, 700);
+    });
+}
+
+function initRevealAnimations() {
+    const targets = document.querySelectorAll([
+        '.feature-card',
+        '.price-card',
+        '.partner-grid div',
+        '.process-list div',
+        '.section-heading',
+        '.insight-band',
+        '.faq-list details',
+        '.contact-form',
+        '.problem-grid article',
+        '.audience-grid article',
+        '.security-grid article',
+        '.testimonial-grid article',
+        '.image-frame',
+    ].join(','));
+
+    if (!targets.length || !('IntersectionObserver' in window)) {
+        targets.forEach((target) => target.classList.add('is-visible'));
+        return;
+    }
+
+    document.body.classList.add('reveal-ready');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) {
+                return;
+            }
+
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+        });
+    }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px',
+    });
+
+    targets.forEach((target, index) => {
+        target.style.transitionDelay = `${Math.min(index % 6, 5) * 70}ms`;
+        observer.observe(target);
+    });
+}
+
+function initHeroMotion() {
+    const hero = document.querySelector('.hero-section');
+    const media = document.querySelector('.hero-media img');
+
+    if (!hero || !media) {
+        return;
+    }
+
+    window.addEventListener('scroll', () => {
+        const progress = Math.min(window.scrollY / Math.max(hero.offsetHeight, 1), 1);
+
+        media.style.transform = `scale(${1.02 + progress * 0.035}) translateY(${progress * 18}px)`;
+    }, { passive: true });
+}
+
+function showNotification(message) {
+    const notification = document.createElement('div');
+    notification.textContent = message;
+    notification.style.cssText = [
+        'position:fixed',
+        'right:16px',
+        'bottom:16px',
+        'z-index:80',
+        'max-width:360px',
+        'padding:14px 16px',
+        'border-radius:8px',
+        'background:#101010',
+        'color:#ffffff',
+        'box-shadow:0 20px 50px rgba(0,0,0,.22)',
+        'font-weight:800',
+    ].join(';');
+
     document.body.appendChild(notification);
 
-    // Animate in
     setTimeout(() => {
-        notification.classList.remove('translate-x-full');
-    }, 100);
-
-    // Remove after 5 seconds
-    setTimeout(() => {
-        notification.classList.add('translate-x-full');
-        setTimeout(() => {
-            document.body.removeChild(notification);
-        }, 300);
-    }, 5000);
+        notification.remove();
+    }, 3200);
 }
-
-function createScrollProgressBar() {
-    // Create progress bar element
-    const progressBar = document.createElement('div');
-    progressBar.className = 'fixed top-0 left-0 w-full h-1 bg-blue-600 z-50 transform origin-left';
-    progressBar.style.transform = 'scaleX(0)';
-
-    document.body.appendChild(progressBar);
-
-    // Update progress on scroll
-    window.addEventListener('scroll', function() {
-        const scrollTop = window.pageYOffset;
-        const docHeight = document.body.scrollHeight - window.innerHeight;
-        const scrollPercent = scrollTop / docHeight;
-
-        progressBar.style.transform = `scaleX(${scrollPercent})`;
-    });
-}
-
-// Enhanced card interactions
-function initCardInteractions() {
-    const cards = document.querySelectorAll('.card-hover');
-
-    cards.forEach(card => {
-        card.addEventListener('mouseenter', function() {
-            this.style.transform = 'translateY(-8px) scale(1.02)';
-        });
-
-        card.addEventListener('mouseleave', function() {
-            this.style.transform = 'translateY(0) scale(1)';
-        });
-    });
-}
-
-// Lazy loading for images
-function initLazyLoading() {
-    const images = document.querySelectorAll('img[data-src]');
-
-    const imageObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const img = entry.target;
-                img.src = img.dataset.src;
-                img.classList.remove('opacity-0');
-                observer.unobserve(img);
-            }
-        });
-    });
-
-    images.forEach(img => {
-        imageObserver.observe(img);
-    });
-}
-
-// Performance optimization
-function optimizePerformance() {
-    // Debounce scroll events
-    let scrollTimeout;
-    window.addEventListener('scroll', function() {
-        if (scrollTimeout) {
-            clearTimeout(scrollTimeout);
-        }
-        scrollTimeout = setTimeout(function() {
-            // Perform scroll-related operations
-        }, 16); // ~60fps
-    });
-
-    // Preload critical resources
-    const criticalLinks = document.querySelectorAll('a[href^="#"]');
-    criticalLinks.forEach(link => {
-        link.addEventListener('mouseenter', function() {
-            const targetId = this.getAttribute('href');
-            const targetSection = document.querySelector(targetId);
-            if (targetSection) {
-                targetSection.classList.add('preload');
-            }
-        });
-    });
-}
-
-// Initialize additional features
-document.addEventListener('DOMContentLoaded', function() {
-    initCardInteractions();
-    initLazyLoading();
-    optimizePerformance();
-});
-
-// Export functions for global use
-window.TOOAUTO = {
-    showNotification,
-    initAnimations,
-    initFormHandling
-};
